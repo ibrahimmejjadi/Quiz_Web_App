@@ -9,7 +9,7 @@ Designed for classroom use: teachers manage students, students take quizzes.
 ## Features
 
 - 3 role levels: Admin Full / Admin Mini / Student
-- Students can take quizzes once (no retakes without admin reset)
+- Students can take each quiz once (no retakes without admin reset)
 - Answer choices are shuffled randomly each time
 - Teachers (Admin Mini) view all student scores and pass/fail status
 - Admin Full can create users, delete users, and reset scores
@@ -46,7 +46,7 @@ Designed for classroom use: teachers manage students, students take quizzes.
 
 ### Admin Mini Panel - Teacher Score Overview
 ![Admin Mini](Img/5.png)
-> Teachers see all student scores, quizzes completed, and pass/fail status in real time.
+> Teachers see all student scores, quizzes completed, and pass/fail status.
 
 ---
 
@@ -80,14 +80,27 @@ Designed for classroom use: teachers manage students, students take quizzes.
 
 ## How to Run
 
-1. Install Flask: pip install flask
-2. Run the database setup: python Quiz_Create.py
-3. Start the app: python app.py
-4. Open your browser: http://localhost:5000
+```bash
+# 1. Clone the repo
+git clone https://github.com/ibrahimmejjadi/Quiz_Web_App.git
+cd Quiz_Web_App
+
+# 2. Install Flask
+pip install flask
+
+# 3. Start the app
+python app.py
+```
+
+Then open http://localhost:5000 in your browser.
+
+The database (`quiz.sqlite`) is included, with the 6 quizzes and the test accounts below. To rebuild the quizzes from scratch, run `python Quiz_Create.py`.
 
 ---
 
 ## Test Accounts
+
+Demo accounts for local testing only.
 
 | Role       | Email                  | Password    |
 |------------|------------------------|-------------|
@@ -102,13 +115,16 @@ Designed for classroom use: teachers manage students, students take quizzes.
 This is a school project. Known areas for improvement:
 - Passwords are stored in plain text (should use hashing e.g. bcrypt)
 - Some queries use f-strings instead of parameterized queries (SQL injection risk)
+- The delete-user and reset-scores actions only check that someone is logged in, not that they are Admin Full
+- The correct answer is sent to the browser in a hidden field, so a student could read it in the page source
+- The Flask secret key is written in the code, and the app runs in debug mode on all network interfaces: run it on your own computer only
 - No registration page (users created by admin only)
 
 ---
 
 ## 👨‍💻 Author
 
-**Ibrahim Mejjadi**: Digital Infrastructure Student, CMC Tangier
+**Ibrahim Mejjadi**: Systems & Networks Student, CMC Tangier
 
 🔗 LinkedIn: [linkedin.com/in/ibrahimmejjadi](https://linkedin.com/in/ibrahimmejjadi)
 
